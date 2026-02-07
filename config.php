@@ -35,6 +35,8 @@ function as_rows($result_or_array) {
 $live_web = 0;
 $base_url = (isset($_SERVER['REQUEST_SCHEME']) ? $_SERVER['REQUEST_SCHEME'] : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost:8080');
 $base_url = rtrim($base_url, '/');
+// When running from theme-22 folder (php -S from theme-22), assets are at /css/... not /theme-22/css/...
+$theme_uri = (basename(getcwd()) === 'theme-22' || basename(__DIR__) === 'theme-22') ? '' : '/theme-22';
 
 $customer_data = [
     'logo'           => 'img/logo/pisum-logo.png',
@@ -100,3 +102,7 @@ $certificate_sql = [
     ['img_link' => 'img/certificates/certi2.png'],
     ['img_link' => 'img/certificates/certi3.png'],
 ];
+
+// About page (when no DB)
+if (!isset($export_country_sql)) $export_country_sql = [];
+if (!isset($team_sql)) $team_sql = [];

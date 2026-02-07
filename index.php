@@ -9,12 +9,12 @@
     <meta name="description"
         content="Looking for food exporter in India? Pisum Foods, a global food export & import company in India, exports Spices, Fruits, Vegetables and other food products.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- <link rel="shortcut icon" type="image/x-icon" href="<?php echo $base_url; ?>/theme-22/img/logo/fevicon.png"> -->
+    <!-- <link rel="shortcut icon" type="image/x-icon" href="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/img/logo/fevicon.png"> -->
     <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/1.7.0/css/lightgallery.css" />
     <!-- all css here -->
-    <link rel="stylesheet" href="<?php echo $base_url; ?>/theme-22/css/main.css">
-    <link rel="stylesheet" href="<?php echo $base_url; ?>/theme-22/css/responsive.css">
+    <link rel="stylesheet" href="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/css/main.css">
+    <link rel="stylesheet" href="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/css/responsive.css">
 
     <link rel="icon" href="<?php echo (isset($customer_data['logo']) && strpos($customer_data['logo'], '/') !== false) ? $base_url . '/' . $customer_data['logo'] : $base_url . '/assets/img/customers/logo/' . $customer_data['logo']; ?>"
         type="image/png">
@@ -66,7 +66,7 @@
             <!--      </div>-->
             <!--  </div>-->
 
-            <!--    <div class="owl-slide d-flex align-items-center cover" style="background-image: url(<?php echo $base_url; ?>/theme-22/img/banner/slider-3.jpg);">-->
+            <!--    <div class="owl-slide d-flex align-items-center cover" style="background-image: url(<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/img/banner/slider-3.jpg);">-->
             <!--        <div class="container">-->
             <!-- <div class="text-center text-white main-home-heading">
         <h1>Global Quality Food Exporter From India</h1>-->
@@ -182,7 +182,7 @@
     <section class="product-style-area pb-5">
         <div class="container-fluid">
             <div class="section-title-furits text-center mb-80 ">
-                <img class="lazyload" data-src="<?php echo $base_url; ?>/theme-22/img/icon-img/49.png"
+                <img class="lazyload" data-src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/img/icon-img/49.png"
                     alt="leaf-heading">
                 <h2>Popular Products</h2>
             </div>
@@ -389,7 +389,7 @@
 
     <section class="sec-11">
         <div class="section-title-furits  text-center ">
-            <img class="lazyload" data-src="<?php echo $base_url; ?>/theme-22/img/icon-img/49.png" alt="leaf-heading">
+            <img class="lazyload" data-src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/img/icon-img/49.png" alt="leaf-heading">
             <h2>Our Video</h2>
         </div>
         <div class="container">
@@ -413,7 +413,7 @@
     <section class="Gallry-sec  bg-col">
         <div class="container">
             <div class="section-title-furits  text-center mb-80">
-                <img class="lazyload" data-src="<?php echo $base_url; ?>/theme-22/img/icon-img/49.png"
+                <img class="lazyload" data-src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/img/icon-img/49.png"
                     alt="leaf-heading">
                 <h2>Our Gallery</h2>
             </div>
@@ -441,7 +441,7 @@
 
     <section class="fruits-choose-area py-5">
         <div class="section-title-furits text-center mb-50">
-            <img class="lazyload" data-src="<?php echo $base_url; ?>/theme-22/img/icon-img/49.png" alt="">
+            <img class="lazyload" data-src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/img/icon-img/49.png" alt="">
             <h2> What Our Clients Say!</h2>
         </div>
 
@@ -455,13 +455,13 @@
                     <!-- <div class="carousel-item active"> -->
                     <!-- <div class="carousel-item"> -->
                     <div class="row ">
-                        <?php while ($testimonial_data = mysqli_fetch_array($testimonial_sql)) { ?>
+                        <?php foreach (as_rows($testimonial_sql ?? []) as $testimonial_data) { ?>
                         <div class="col-12 col-md-4 mb-4 mb-md-0 ">
                             <div class="card ezy__testimonial23_odzo3p1h-item border-0 mt-4 h-100 rounded">
                                 <div class="card-body">
                                     <div class="d-flex align-items-center mb-4">
                                         <div class="me-3">
-                                            <img src="<?php echo $base_url; ?>/assets/img/customers/testimonial/<?php echo $testimonial_data['img_link']; ?>"
+                                            <img src="<?php echo function_exists('theme_img') ? theme_img($testimonial_data['img_link'], 'testimonial') : ($base_url . '/' . $testimonial_data['img_link']); ?>"
                                                 alt="" class="img-fluid rounded-circle border" width="65" />
                                         </div>
                                         <div>
@@ -589,36 +589,36 @@
 
     <section class="pb-5 pt-3">
         <div class="section-title-furits text-center mb-95">
-            <img class="lazyload" data-src="<?php echo $base_url; ?>/theme-22/img/icon-img/49.png" alt="">
+            <img class="lazyload" data-src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/img/icon-img/49.png" alt="">
             <h2>Our Certificates</h2>
         </div>
         <div class="container">
             <div class="product-fruit-slider owl-carousel owl-theme">
-                <?php while ($certificate_data = mysqli_fetch_array($certificate_sql)) { ?>
+                <?php foreach (as_rows($certificate_sql ?? []) as $certificate_data) { ?>
                 <div class="">
                     <img class="lazyload"
-                        data-src="<?php echo $base_url; ?>/assets/img/customers/certificate/<?php echo $certificate_data['img_link']; ?>"
+                        data-src="<?php echo function_exists('theme_img') ? theme_img($certificate_data['img_link'], 'certificate') : ($base_url . '/' . $certificate_data['img_link']); ?>"
                         alt="Coffee">
                 </div>
                 <?php } ?>
                 <!--<div class="">-->
-                <!--    <img class="lazyload" data-src="<?php echo $base_url; ?>/theme-22/img/certificates/certi2.png" alt="Tea">-->
+                <!--    <img class="lazyload" data-src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/img/certificates/certi2.png" alt="Tea">-->
                 <!--</div>-->
 
                 <!--<div class="">-->
-                <!--    <img class="lazyload" data-src="<?php echo $base_url; ?>/theme-22/img/certificates/certi3.png" alt="Rice">-->
+                <!--    <img class="lazyload" data-src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/img/certificates/certi3.png" alt="Rice">-->
                 <!--</div>-->
 
                 <!--<div class="">-->
-                <!--    <img class="lazyload" data-src="<?php echo $base_url; ?>/theme-22/img/certificates/certi4.png" alt="Coconut">-->
+                <!--    <img class="lazyload" data-src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/img/certificates/certi4.png" alt="Coconut">-->
                 <!--</div>-->
 
                 <!--<div class="">-->
-                <!--    <img class="lazyload" data-src="<?php echo $base_url; ?>/theme-22/img/certificates/certi5.png" alt="Cumin">-->
+                <!--    <img class="lazyload" data-src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/img/certificates/certi5.png" alt="Cumin">-->
                 <!--</div>-->
 
                 <!--<div class="">-->
-                <!--    <img class="lazyload" data-src="<?php echo $base_url; ?>/theme-22/img/certificates/certi6.png" alt="Turmeric">-->
+                <!--    <img class="lazyload" data-src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/img/certificates/certi6.png" alt="Turmeric">-->
                 <!--</div>-->
             </div>
 
@@ -1075,7 +1075,7 @@
                       </li>
                     </ul> -->
                                 <h6 class="text-uppercase fw-bold m-auto">
-                                    <img src="<?php echo $base_url; ?>/assets/img/customers/logo/<?php echo $customer_data['logo']; ?>"
+                                    <img src="<?php echo (isset($customer_data['logo']) && strpos($customer_data['logo'], '/') !== false) ? $base_url . '/' . $customer_data['logo'] : $base_url . '/assets/img/customers/logo/' . $customer_data['logo']; ?>"
                                         class="w-75" alt="">
                                     <!-- <i class="fas fa-gem me-3"></i><?php echo $customer_data['comany_name']; ?> -->
                                 </h6>
@@ -1364,16 +1364,16 @@
     </style>
     <!-- <script src="/js/vendor/jquery-1.12.0.min.js"></script> -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    <script src="<?php echo $base_url; ?>/theme-22/js/popper.js"></script>
-    <script src="<?php echo $base_url; ?>/theme-22/js/bootstrap.min.js"></script>
-    <script src="<?php echo $base_url; ?>/theme-22/js/lazysizes.min.js"></script>
-    <script src="<?php echo $base_url; ?>/theme-22/js/owl.carousel.min.js"></script>
-    <script src="<?php echo $base_url; ?>/theme-22/js/plugins.js"></script>
+    <script src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/js/popper.js"></script>
+    <script src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/js/bootstrap.min.js"></script>
+    <script src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/js/lazysizes.min.js"></script>
+    <script src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/js/owl.carousel.min.js"></script>
+    <script src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/js/plugins.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/1.7.0/js/lightgallery-all.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.1/jquery.validate.min.js"
         integrity="sha256-sPB0F50YUDK0otDnsfNHawYmA5M0pjjUf4TvRJkGFrI=" crossorigin="anonymous"></script>
     <script src="//cdnjs.cloudflare.com/ajax/libs/list.js/1.5.0/list.min.js"></script>
-    <script src="<?php echo $base_url; ?>/theme-22/js/validator.js"></script>
+    <script src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/js/validator.js"></script>
 
     <!-- aws email service -->
     <!-- <script src="/js/contact-form-api.js"></script> -->
@@ -1381,8 +1381,8 @@
     <!-- formspree email service -->
     <!-- <script src="./js/formspree-api-contact.js"></script>
     <script src="./js/formspree-api-supplier.js"></script> -->
-    <script async src="<?php echo $base_url; ?>/theme-22/js/search-product.js"></script>
-    <script src="<?php echo $base_url; ?>/theme-22/js/main.js"></script>
+    <script async src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/js/search-product.js"></script>
+    <script src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/js/main.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous">

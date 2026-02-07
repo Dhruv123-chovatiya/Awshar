@@ -27,7 +27,7 @@
 
                              <li>
                                  <a href="javascript:void(0);">Products</a>
-                                 <img src="<?= $base_url; ?>/theme-22/img/icon-img/drop.png" alt="products">
+                                 <img src="<?= $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/img/icon-img/drop.png" alt="products">
                                  <ul class="single-dropdown">
                                      <li><a class="<?= ($current_page == 'product') ? 'current' : ''; ?>"
                                              href="<?= $base_link; ?>/product">All Products</a></li>

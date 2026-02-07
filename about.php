@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/config.php'; ?>
 <!DOCTYPE html>
 <html lang="eng">
 
@@ -11,10 +12,10 @@
     <!-- <link
       rel="shortcut icon"
       type="image/x-icon"
-      href="<?php echo $base_url; ?>/theme-22/img/logo/fevicon.png"/>
+      href="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/img/logo/fevicon.png"/>
     <link -->
-    <link rel="icon" href="<?php echo $base_url; ?>/assets/img/customers/logo/<?php echo $customer_data['logo']; ?>"
-        type="<?php echo $base_url; ?>/assets/img/customers/logo/<?php echo $customer_data['logo']; ?>">
+    <link rel="icon" href="<?php echo (isset($customer_data['logo']) && strpos($customer_data['logo'], '/') !== false) ? $base_url . '/' . $customer_data['logo'] : $base_url . '/assets/img/customers/logo/' . $customer_data['logo']; ?>"
+        type="image/png">
 
     <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/1.7.0/css/lightgallery.css" />
@@ -23,8 +24,8 @@
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 
     <!-- all css here -->
-    <link rel="stylesheet" href="<?php echo $base_url; ?>/theme-22/css/main.css" />
-    <link rel="stylesheet" href="<?php echo $base_url; ?>/theme-22/css/responsive.css" />
+    <link rel="stylesheet" href="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/css/main.css" />
+    <link rel="stylesheet" href="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/css/responsive.css" />
     <!--   <link rel="stylesheet" media="oriantation: landscape" href="/css/landscape.css"> -->
     <!-- Global site tag (gtag.js) - Google Analytics -->
 
@@ -105,7 +106,7 @@
 
                         <div class="swiper1">
                             <div class="swiper-wrapper">
-                                <?php while ($row = mysqli_fetch_array($export_country_sql)) { ?>
+                                <?php foreach (function_exists('as_rows') ? as_rows($export_country_sql ?? []) : [] as $row) { ?>
                                 <div class="swiper-slide">
                                     <img class=" hrh2img my-2" style="height: 75px; width: 100px;"
                                         src="<?php echo $base_url; ?>/assets/img/customers/export_country/<?php echo $row['img_link']; ?>"
@@ -173,7 +174,7 @@
             <div class="row">
                 <div class="col-md-6 ">
                     <div class="banner-wrapper-4 ">
-                        <img class="w-25 lazyload" data-src="<?php echo $base_url; ?>/theme-22/img/mission.jpg"
+                        <img class="w-25 lazyload" data-src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/img/mission.jpg"
                             alt="mission image" />
                     </div>
 
@@ -187,7 +188,7 @@
                 </div>
                 <div class="col-md-6 ">
                     <div class="banner-wrapper-4 mb-2">
-                        <img class="w-25 lazyload" data-src="<?php echo $base_url; ?>/theme-22/img/vi.jpg"
+                        <img class="w-25 lazyload" data-src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/img/vi.jpg"
                             alt="vision image" />
                     </div>
 
@@ -220,7 +221,7 @@
 
                         <div class="swiper">
                             <div class="swiper-wrapper">
-                                <?php while ($team_data = mysqli_fetch_array($team_sql)) { ?>
+                                <?php foreach (function_exists('as_rows') ? as_rows($team_sql ?? []) : [] as $team_data) { ?>
 
                                 <div class="swiper-slide">
                                     <img class="w-75 mx-auto hrh1img my-2 rounded-circle"
@@ -675,16 +676,16 @@
     </style>
     <!-- <script src="/js/vendor/jquery-1.12.0.min.js"></script> -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    <script src="<?php echo $base_url; ?>/theme-22/js/popper.js"></script>
-    <script src="<?php echo $base_url; ?>/theme-22/js/bootstrap.min.js"></script>
-    <script src="<?php echo $base_url; ?>/theme-22/js/lazysizes.min.js"></script>
-    <script src="<?php echo $base_url; ?>/theme-22/js/owl.carousel.min.js"></script>
-    <script src="<?php echo $base_url; ?>/theme-22/js/plugins.js"></script>
+    <script src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/js/popper.js"></script>
+    <script src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/js/bootstrap.min.js"></script>
+    <script src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/js/lazysizes.min.js"></script>
+    <script src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/js/owl.carousel.min.js"></script>
+    <script src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/js/plugins.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/1.7.0/js/lightgallery-all.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.1/jquery.validate.min.js"
         integrity="sha256-sPB0F50YUDK0otDnsfNHawYmA5M0pjjUf4TvRJkGFrI=" crossorigin="anonymous"></script>
     <script src="//cdnjs.cloudflare.com/ajax/libs/list.js/1.5.0/list.min.js"></script>
-    <script src="<?php echo $base_url; ?>/theme-22/js/validator.js"></script>
+    <script src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/js/validator.js"></script>
 
     <!-- aws email service -->
     <!-- <script src="/js/contact-form-api.js"></script> -->
@@ -692,8 +693,8 @@
     <!-- formspree email service -->
     <!-- <script src="./js/formspree-api-contact.js"></script>
     <script src="./js/formspree-api-supplier.js"></script> -->
-    <script async src="<?php echo $base_url; ?>/theme-22/js/search-product.js"></script>
-    <script src="<?php echo $base_url; ?>/theme-22/js/main.js"></script>
+    <script async src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/js/search-product.js"></script>
+    <script src="<?php echo $base_url . (isset($theme_uri) ? $theme_uri : '/theme-22'); ?>/js/main.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous">
